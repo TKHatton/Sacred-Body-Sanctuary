@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 30 40% 97%;
+    --foreground: 20 15% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 15% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 15% 25%;
+
+    --primary: 12 65% 60%;
+    --primary-foreground: 30 40% 98%;
+
+    --secondary: 35 45% 88%;
+    --secondary-foreground: 20 15% 25%;
+
+    --muted: 35 30% 92%;
+    --muted-foreground: 20 10% 50%;
+
+    --accent: 40 80% 75%;
+    --accent-foreground: 20 15% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 30 40% 98%;
+
+    --border: 35 25% 88%;
+    --input: 35 25% 88%;
+    --ring: 12 65% 60%;
+
+    --radius: 1rem;
+
+    /* Custom design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(12 65% 60%) 0%, hsl(25 75% 65%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(30 40% 97%) 0%, hsl(35 45% 95%) 100%);
+    --shadow-elegant: 0 20px 60px -15px hsl(12 65% 60% / 0.2);
+    --shadow-soft: 0 10px 30px -10px hsl(20 15% 25% / 0.1);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 20 25% 12%;
+    --foreground: 30 40% 97%;
+
+    --card: 20 25% 15%;
+    --card-foreground: 30 40% 97%;
+
+    --popover: 20 25% 15%;
+    --popover-foreground: 30 40% 97%;
+
+    --primary: 12 65% 60%;
+    --primary-foreground: 30 40% 98%;
+
+    --secondary: 20 20% 22%;
+    --secondary-foreground: 30 40% 97%;
+
+    --muted: 20 20% 22%;
+    --muted-foreground: 30 20% 65%;
+
+    --accent: 40 80% 75%;
+    --accent-foreground: 20 25% 12%;
+
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 30 40% 98%;
+
+    --border: 20 20% 22%;
+    --input: 20 20% 22%;
+    --ring: 12 65% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(180deg, hsl(30 40% 97%) 0%, hsl(35 45% 95%) 100%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-in-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
